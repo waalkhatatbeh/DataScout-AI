@@ -113,11 +113,15 @@ LoRA, QLoRA, and local deployment experiments.
 
 ### Task 1 — Baseline Evaluation
 
-The pretrained model was evaluated before fine-tuning
+Baseline inference was performed before fine-tuning
 using two prompting strategies:
 
 - Zero-shot prompting.
 - Few-shot prompting with three fixed examples.
+
+Generated predictions are available in `results/phase3/`.
+
+Manual grading and final evaluation metrics are pending.
 
 ### Experiment Environment
 
@@ -190,10 +194,7 @@ All Phase 3 training experiments should use:
 
 Training settings must be validated before full training.
 
-### Baseline Evaluation
 
-Zero-shot and 3-shot inference was completed
-on the 30 held-out test questions.
 
 Generated predictions are available in
 `results/phase3/`.
