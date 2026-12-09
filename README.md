@@ -90,3 +90,124 @@ The project uses three GPT-2 Small model versions:
 Model checkpoints are hosted on Hugging Face rather than committed to GitHub. Access to private repositories requires authorization.
 
 The training scripts and related documentation are available under `training/CPT/` and `training/SFT/`.
+
+
+---
+
+## Phase 3 — LoRA, QLoRA and Local Deployment
+
+Phase 3 extends the project by adapting a larger
+instruction-tuned language model using parameter-efficient
+fine-tuning methods.
+
+### Model Selection
+
+- Model: Qwen/Qwen3-1.7B
+- Parameters: 1.7B
+- Model source: Hugging Face
+- Language support: Multilingual
+
+Qwen3 was selected for its multilingual capabilities,
+manageable model size, and suitability for the planned
+LoRA, QLoRA, and local deployment experiments.
+
+### Task 1 — Baseline Evaluation
+
+The pretrained model was evaluated before fine-tuning
+using two prompting strategies:
+
+- Zero-shot prompting.
+- Few-shot prompting with three fixed examples.
+
+### Experiment Environment
+
+| Setting | Value |
+|---|---|
+| Platform | Kaggle |
+| GPU | NVIDIA Tesla T4 |
+| GPU memory | 14.56 GiB |
+| PyTorch | 2.11.0+cu130 |
+| Transformers | 5.20.2 |
+| Precision | FP16 |
+| Thinking mode | Disabled |
+| Random seed | 42 |
+| Decoding | Greedy |
+| Maximum new tokens | 100 |
+| Test questions | 30 |
+
+### Data Preparation
+
+The original Phase 2 SFT dataset was reused.
+
+- Total SFT pairs: 300
+- Training samples: 270
+- Validation samples: 30
+- Held-out test questions: 30
+- Exact train-test question overlap: 0
+- Few-shot example IDs: 191, 202, 149
+
+The training-validation split is fixed and shared
+across the Phase 3 training experiments.
+
+### Phase 3 Files
+
+| File | Description |
+|---|---|
+| `config.yaml` | Shared experiment configuration |
+| `src/data_utils.py` | Data preparation and validation |
+| `src/model_utils.py` | Model loading and inference |
+| `src/phase3_score.py` | Baseline evaluation |
+| `data/sft_pairs_messages.jsonl` | Prepared SFT dataset |
+| `notebooks/phase3_baseline.ipynb` | Baseline experiment notebook |
+| `results/phase3/split_ids.json` | Fixed training-validation split |
+| `results/phase3/few_shot_examples.json` | Fixed prompting examples |
+| `results/phase3/zero_shot_results.csv` | Zero-shot predictions |
+| `results/phase3/few_shot_results.csv` | Few-shot predictions |
+
+### Reproducing the Baseline Experiment
+
+1. Open `notebooks/phase3_baseline.ipynb` in Kaggle.
+2. Enable a Tesla T4 GPU and internet access.
+3. Attach the shared configuration, original SFT dataset,
+   and unchanged Phase 2 test dataset.
+4. Update the input paths if necessary.
+5. Execute the notebook from top to bottom in a fresh
+   session with an empty results directory.
+
+The experiment saves generated answers and inference
+latency without modifying the pretrained model weights.
+
+### Shared Training Requirements
+
+All Phase 3 training experiments should use:
+
+- The same Qwen3-1.7B base model.
+- The shared configuration.
+- The fixed training-validation split.
+- The model's native chat template.
+- Assistant-only loss.
+- Identical evaluation settings.
+
+Training settings must be validated before full training.
+
+### Current Progress
+
+- [x] Model selection
+- [x] Shared configuration
+- [x] Data preparation
+- [x] Zero-shot inference
+- [x] Few-shot inference
+- [x] Baseline results saved
+- [ ] Manual grading
+- [ ] Final baseline metrics
+- [ ] LoRA training
+- [ ] QLoRA training
+- [ ] Unsloth training
+- [ ] Local deployment
+- [ ] Final evaluation and comparison
+
+Baseline inference has been completed successfully,
+with 60 generated answers in total.
+
+Final accuracy and refusal accuracy will be reported
+in SCOREBOARD.md after independent grading.
