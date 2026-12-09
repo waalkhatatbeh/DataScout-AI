@@ -190,24 +190,10 @@ All Phase 3 training experiments should use:
 
 Training settings must be validated before full training.
 
-### Current Progress
+### Baseline Evaluation
 
-- [x] Model selection
-- [x] Shared configuration
-- [x] Data preparation
-- [x] Zero-shot inference
-- [x] Few-shot inference
-- [x] Baseline results saved
-- [ ] Manual grading
-- [ ] Final baseline metrics
-- [ ] LoRA training
-- [ ] QLoRA training
-- [ ] Unsloth training
-- [ ] Local deployment
-- [ ] Final evaluation and comparison
+Zero-shot and 3-shot inference was completed
+on the 30 held-out test questions.
 
-Baseline inference has been completed successfully,
-with 60 generated answers in total.
-
-Final accuracy and refusal accuracy will be reported
-in SCOREBOARD.md after independent grading.
+Generated predictions are available in
+`results/phase3/`.
