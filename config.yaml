@@ -49,3 +49,74 @@ results:
   output_directory: "results/"
   scoreboard: "SCOREBOARD.md"
 
+# ==================================
+# Phase 3 - LoRA, QLoRA and Local Deployment
+# ==================================
+
+phase3:
+
+  # Model Configuration
+  model:
+    model_id: "Qwen/Qwen3-1.7B"
+    dtype: "float16"
+    enable_thinking: false
+
+  # Data Configuration
+  data:
+    source_sft_file: "data/sft_pairs.jsonl"
+    messages_file: "data/sft_pairs_messages.jsonl"
+    expected_pairs: 300
+    split_ids_file: "results/phase3/split_ids.json"
+
+  # Baseline Evaluation
+  evaluation:
+    do_sample: false
+    num_beams: 1
+    few_shot_examples: 3
+    refusal_question_ids: [28, 29, 30]
+    few_shot_file: "results/phase3/few_shot_examples.json"
+
+  # Shared Training Settings
+  training:
+    num_train_epochs: 3
+    lr: 0.0002
+    warmup_ratio: 0.10
+    per_device_train_batch_size: 2
+    gradient_accumulation_steps: 8
+    max_seq_length: 512
+    validation_fraction: 0.10
+    assistant_only_loss: true
+    eval_steps: 25
+    save_steps: 25
+    eval_at_end: true
+    best_metric: "eval_loss"
+
+  # LoRA Configuration
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: "all-linear"
+
+  # QLoRA Configuration
+  qlora:
+    load_in_4bit: true
+    bnb_4bit_quant_type: "nf4"
+    bnb_4bit_compute_dtype: "float16"
+
+  # Unsloth Configuration
+  unsloth:
+    enabled: true
+
+  # Local Deployment
+  deployment:
+    merge_dtype: "float16"
+    quantization_method: "Q4_K_M"
+
+  # Phase 3 Results
+  results:
+    phase3_output_dir: "results/phase3/"
+    zero_shot_file: "results/phase3/zero_shot_results.csv"
+    few_shot_results_file: "results/phase3/few_shot_results.csv"
+    cost_table_file: "results/phase3/cost_table.csv"
+
