@@ -1,0 +1,41 @@
+[
+  {
+    "id": 191,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Match the three SQuAD sample questions to their stored answer texts."
+      },
+      {
+        "role": "assistant",
+        "content": "The question about what sits on top of the Main Building maps to “a golden statue of the Virgin Mary.” The question about what is in front of the Main Building maps to “a copper statue of Christ.” The question about which structure the Basilica is beside maps to “the Main Building.”"
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "messages": [
+      {
+        "role": "user",
+        "content": "A developer wants to turn every `queries_top1` boolean in Wikipedia Natural into a verified binary relevance label. What can the supplied sample safely support, and what must the developer avoid assuming?"
+      },
+      {
+        "role": "assistant",
+        "content": "The sample supports preserving the `queries` array and its positionally aligned `queries_top1` values. It does not define the exact semantics of `true` or `false`. The developer should retain the raw booleans and their positional mapping, but should not relabel them as verified relevance judgments, ranking scores, or ground-truth correctness without additional documentation."
+      }
+    ]
+  },
+  {
+    "id": 149,
+    "messages": [
+      {
+        "role": "user",
+        "content": "What exact sampling algorithm or selection rule was used to choose the three representative sample records for each dataset?"
+      },
+      {
+        "role": "assistant",
+        "content": "I can't answer that reliably from the supplied DataScout AI materials. The requested information is not documented in the available data, so I won't guess or invent an answer."
+      }
+    ]
+  }
+]
