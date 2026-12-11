@@ -167,6 +167,11 @@ across the Phase 3 training experiments.
 | `results/phase3/few_shot_examples.json` | Fixed prompting examples |
 | `results/phase3/zero_shot_results.csv` | Zero-shot predictions |
 | `results/phase3/few_shot_results.csv` | Few-shot predictions |
+| `src/local_model_utils.py` | Ollama local inference |
+| `src/local_score.py` | Local model evaluation |
+| `merge_and_convert.py` | Adapter merging and GGUF conversion |
+| `Modelfile` | Ollama model configuration |
+| `score.py` | Shared evaluation entry point |
 
 ### Reproducing the Baseline Experiment
 
