@@ -196,11 +196,6 @@ Training settings must be validated before full training.
 
 
 
-Generated predictions are available in
-`results/phase3/`.
-
-
-
 ## Phase 3 — Local Deployment
 
 The best-performing model from the LoRA and QLoRA
