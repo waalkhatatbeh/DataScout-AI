@@ -108,10 +108,12 @@ phase3:
   unsloth:
     enabled: true
 
-  # Local Deployment
+    # Local Deployment
   deployment:
     merge_dtype: "float16"
     quantization_method: "Q4_K_M"
+    api_url: "http://localhost:11434/api/chat"
+    local_model_name: "datascout-ai"
 
   # Phase 3 Results
   results:
