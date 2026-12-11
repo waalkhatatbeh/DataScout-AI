@@ -1,15 +1,32 @@
-"""Generate the three Phase 2 CSVs in a new directory."""
+"""Generate Phase 2 and local Phase 3 evaluation results."""
 import argparse
 import csv
 import os
+import sys
+import subprocess
+
 from pathlib import Path
 from time import perf_counter
 
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-
 def main():
+
+    # Phase 3: Local deployment evaluation
+    if sys.argv[1:2] == ["--local"]:
+        script = (
+            Path(__file__).resolve().parent
+            / "src"
+            / "local_score.py"
+        )
+
+        raise SystemExit(subprocess.call([
+            sys.executable,
+            str(script),
+            *sys.argv[2:]
+        ]))
+
+    # Phase 2: Original evaluation
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("questions", type=Path)
     parser.add_argument("output", type=Path)
