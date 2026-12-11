@@ -198,3 +198,68 @@ Training settings must be validated before full training.
 
 Generated predictions are available in
 `results/phase3/`.
+
+
+
+## Phase 3 — Local Deployment
+
+The best-performing model from the LoRA and QLoRA
+experiments will be selected for local deployment.
+
+### Deployment Configuration
+
+All shared model and evaluation settings are defined
+in `config.yaml`.
+
+### 1. Merge the selected adapter
+
+```bash
+python merge_and_convert.py --stage merge \
+  --adapter <adapter_path> \
+  --output-dir deployment
+```
+
+The selected adapter is merged into the FP16 base model.
+
+### 2. Verify the merged model
+
+Compare the adapter-based model and the merged model
+on a few test questions before GGUF conversion.
+
+### 3. Convert to GGUF
+
+```bash
+python merge_and_convert.py --stage convert \
+  --output-dir deployment \
+  --llama-cpp <llama_cpp_path>
+```
+
+The final quantization format is Q4_K_M.
+
+### 4. Run the model locally
+
+Place the final GGUF file next to the Modelfile.
+
+```bash
+ollama create datascout-ai -f Modelfile
+ollama run datascout-ai --think=false --verbose
+```
+
+### 5. Evaluate the local model
+
+```bash
+python score.py --local --model datascout-ai
+```
+
+The evaluation uses the same 30 test questions
+and shared generation settings.
+
+Results are saved to:
+
+`results/phase3/local_results.csv`
+
+### Model Storage
+
+Model weights and GGUF files must not be committed
+to GitHub. The final model will be uploaded to the
+team's private Hugging Face organization.
