@@ -1,0 +1,16 @@
+{
+  "method": "LoRA",
+  "test_questions": 30,
+  "decoding": "greedy",
+  "do_sample": false,
+  "max_new_tokens": 100,
+  "thinking_enabled": false,
+  "evaluation_time_seconds": 107.55300584999986,
+  "average_latency_seconds": 3.5824660457666897,
+  "average_tokens_per_second": 13.146375159867556,
+  "average_generated_tokens": 47.13333333333333,
+  "answers_hitting_token_limit": 2,
+  "accuracy": null,
+  "refusal_accuracy": null,
+  "grading_status": "Pending manual grading"
+}

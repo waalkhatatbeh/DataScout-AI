@@ -1,0 +1,16 @@
+{
+  "method": "LoRA",
+  "smoke_steps": 3,
+  "losses": [
+    6.512821197509766,
+    5.357965469360352,
+    4.182431221008301
+  ],
+  "duration_seconds": 3.145151510000005,
+  "peak_gpu_memory_gib": 4.074223041534424,
+  "trainable_parameters": 17432576,
+  "total_parameters": 1738007552,
+  "weights_changed": true,
+  "adapter_weights_restored": true,
+  "status": "passed"
+}

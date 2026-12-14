@@ -1,0 +1,16 @@
+{
+  "method": "QLoRA",
+  "test_questions": 30,
+  "decoding": "greedy",
+  "do_sample": false,
+  "max_new_tokens": 100,
+  "thinking_enabled": false,
+  "evaluation_time_seconds": 141.93354930400005,
+  "average_latency_seconds": 4.728398763599989,
+  "average_tokens_per_second": 10.439256803673095,
+  "average_generated_tokens": 49.3,
+  "answers_hitting_token_limit": 1,
+  "accuracy": null,
+  "refusal_accuracy": null,
+  "grading_status": "Pending manual grading"
+}
