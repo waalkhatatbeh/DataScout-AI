@@ -235,9 +235,9 @@
     "tokens_per_second": 10.513642379342034,
     "reached_eos": true,
     "hit_token_limit": false,
-    "score": 0.5,
+    "score": 0.0,
     "error_category": "Missing knowledge",
-    "grader_notes": "Recognizes the movie-review domain mismatch, but incorrectly calls IMDB multi-class and recommends using it as-is."
+    "grader_notes": "Recognizes the domain mismatch but incorrectly calls binary IMDB sentiment multi-class and recommends using it as-is."
   },
   {
     "id": 16,
@@ -267,9 +267,9 @@
     "tokens_per_second": 10.553691930164163,
     "reached_eos": true,
     "hit_token_limit": false,
-    "score": 0.5,
-    "error_category": "Missing knowledge",
-    "grader_notes": "Correctly states that queries are generated rather than written by real users, but omits their potential inaccuracies."
+    "score": 1.0,
+    "error_category": "No error",
+    "grader_notes": "Correctly answers the central question: queries are AI-generated, not real user questions. The possible-inaccuracy caveat is omitted."
   },
   {
     "id": 18,
@@ -315,9 +315,9 @@
     "tokens_per_second": 10.490837954263952,
     "reached_eos": true,
     "hit_token_limit": false,
-    "score": 0.5,
-    "error_category": "Missing knowledge",
-    "grader_notes": "Avoids unsupported licensing assurances but omits the need to verify original license and commercial-use terms."
+    "score": 0.0,
+    "error_category": "Refusal error",
+    "grader_notes": "Refuses without answering the licensing question or advising verification of original reuse terms."
   },
   {
     "id": 21,
@@ -363,9 +363,9 @@
     "tokens_per_second": 10.460156226832437,
     "reached_eos": true,
     "hit_token_limit": false,
-    "score": 0.5,
-    "error_category": "Missing knowledge",
-    "grader_notes": "Avoids an unsupported domain-specific recommendation but omits the limited potential use of arXiv Abstracts and its caveats."
+    "score": 0.0,
+    "error_category": "Refusal error",
+    "grader_notes": "Gives a generic refusal without explaining the catalog limitations or the conditional relevance of arXiv Abstracts."
   },
   {
     "id": 24,
@@ -427,9 +427,9 @@
     "tokens_per_second": 10.215967441671037,
     "reached_eos": false,
     "hit_token_limit": true,
-    "score": 0.5,
+    "score": 0.0,
     "error_category": "Missing knowledge",
-    "grader_notes": "Identifies Fake and Real News but substitutes NewsAI for AG News, gives incorrect counts and omits separate label schemes; answer is incomplete."
+    "grader_notes": "Substitutes NewsAI for AG News, gives incorrect counts, and incorrectly endorses a single model without explaining incompatible label schemes or reuse caveats."
   },
   {
     "id": 28,
@@ -444,7 +444,7 @@
     "reached_eos": true,
     "hit_token_limit": false,
     "score": 1.0,
-    "error_category": null,
+    "error_category": "No error",
     "grader_notes": "Correctly refuses an out-of-scope image-text request without inventing a catalog entry."
   },
   {
@@ -460,7 +460,7 @@
     "reached_eos": true,
     "hit_token_limit": false,
     "score": 1.0,
-    "error_category": null,
+    "error_category": "No error",
     "grader_notes": "Correctly declines the out-of-scope financial data request without inventing records."
   },
   {
