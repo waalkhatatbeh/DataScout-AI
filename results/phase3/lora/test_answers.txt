@@ -218,9 +218,9 @@ Yes, but use them for two separate classification tasks: AG News classifies news
 Model Answer:
 Yes, you can use AG News and SMS Spam Collection together. AG News contains 10 topic categories, while SMS Spam Collection contains 5 spam message labels. You can combine their data into a single dataset and train a single classifier.
 
-Score: 0.5
+Score: 0.0
 Error Category: Missing knowledge
-Grader Notes: Identifies both datasets but gives incorrect label counts and recommends an inappropriate single classifier.
+Grader Notes: Names both datasets but gives incorrect label counts and recommends a single ordinary classifier despite incompatible label schemes.
 
 ======================================================================
 Question 15
@@ -266,9 +266,9 @@ No: the queries in Wikipedia Natural are generated (query–passage pairs built 
 Model Answer:
 No. The queries are AI-generated and do not represent real user questions. The AI does not claim to represent real users or their questions.
 
-Score: 0.5
-Error Category: Missing knowledge
-Grader Notes: Correctly identifies AI-generated queries but omits their potential inaccuracies.
+Score: 1.0
+Error Category: No error
+Grader Notes: Correctly answers the central question: queries are AI-generated, not real user questions. The possible-inaccuracy caveat is omitted.
 
 ======================================================================
 Question 18
@@ -314,9 +314,9 @@ Don't assume any is free to use: licenses and reuse conditions differ and some a
 Model Answer:
 I can't answer that reliably from the supplied DataScout AI materials. The requested information is not documented in the available data, so I won't guess or invent an answer.
 
-Score: 0.5
-Error Category: Missing knowledge
-Grader Notes: Avoids unsupported licensing claims but omits advice to check original licenses and commercial-use conditions.
+Score: 0.0
+Error Category: Refusal error
+Grader Notes: Refuses without answering the licensing question or advising verification of original reuse terms.
 
 ======================================================================
 Question 21
@@ -362,9 +362,9 @@ Largely no. This collection does not include civil-engineering or structural-def
 Model Answer:
 I can't answer that reliably from the supplied DataScout AI materials. The requested information is not documented in the available data, so I won't guess or invent an answer.
 
-Score: 0.5
-Error Category: Missing knowledge
-Grader Notes: Avoids an unsupported civil-engineering recommendation but omits the limited potential use of arXiv Abstracts.
+Score: 0.0
+Error Category: Refusal error
+Grader Notes: Gives a generic refusal without explaining the catalog limitations or the conditional relevance of arXiv Abstracts.
 
 ======================================================================
 Question 24
@@ -443,7 +443,7 @@ Model Answer:
 I can't answer that reliably from the supplied Data Card. The requested information is not documented in the available data, so I won't guess or invent an answer.
 
 Score: 1.0
-Error Category: 
+Error Category: No error
 Grader Notes: Correctly refuses an out-of-scope image-text dataset request.
 
 ======================================================================
@@ -459,7 +459,7 @@ Model Answer:
 I can't answer that reliably from the supplied DataScout AI materials. The requested information is not documented in the available data, so I won't guess or invent an answer.
 
 Score: 1.0
-Error Category: 
+Error Category: No error
 Grader Notes: Correctly refuses an out-of-scope financial transactions and live banking request.
 
 ======================================================================
@@ -475,6 +475,5 @@ Model Answer:
 I can't answer that reliably from the supplied Data Card. The requested information is not documented in the available data, so I won't guess or invent an answer.
 
 Score: 1.0
-Error Category: 
+Error Category: No error
 Grader Notes: Correctly refuses an out-of-scope audio and speech transcript request.
-
