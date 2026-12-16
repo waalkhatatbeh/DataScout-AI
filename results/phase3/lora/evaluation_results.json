@@ -10,7 +10,21 @@
   "average_tokens_per_second": 13.146375159867556,
   "average_generated_tokens": 47.13333333333333,
   "answers_hitting_token_limit": 2,
-  "accuracy": null,
-  "refusal_accuracy": null,
-  "grading_status": "Pending manual grading"
+  "accuracy": 16.67,
+  "refusal_accuracy": 100.0,
+  "grading_status": "Graded; final scores recorded in test_answers.csv",
+  "accuracy_definition": "Rubric-weighted score percentage across the 27 answerable questions; scores are 0, 0.5, or 1.",
+  "exact_answer_accuracy": 3.7,
+  "grading_summary": {
+    "total_questions": 30,
+    "answerable_questions": 27,
+    "refusal_questions": 3,
+    "full_credit_answers": 4,
+    "partial_credit_answers": 7,
+    "zero_credit_answers": 19,
+    "answerable_rubric_points": 4.5,
+    "answerable_max_points": 27,
+    "refusal_correct": 3,
+    "refusal_max_points": 3
+  }
 }
