@@ -219,9 +219,9 @@
     "tokens_per_second": 13.16523919743905,
     "reached_eos": true,
     "hit_token_limit": false,
-    "score": 0.5,
+    "score": 0.0,
     "error_category": "Missing knowledge",
-    "grader_notes": "Identifies both datasets but gives incorrect label counts and recommends an inappropriate single classifier."
+    "grader_notes": "Names both datasets but gives incorrect label counts and recommends a single ordinary classifier despite incompatible label schemes."
   },
   {
     "id": 15,
@@ -267,9 +267,9 @@
     "tokens_per_second": 13.053001997275048,
     "reached_eos": true,
     "hit_token_limit": false,
-    "score": 0.5,
-    "error_category": "Missing knowledge",
-    "grader_notes": "Correctly identifies AI-generated queries but omits their potential inaccuracies."
+    "score": 1.0,
+    "error_category": "No error",
+    "grader_notes": "Correctly answers the central question: queries are AI-generated, not real user questions. The possible-inaccuracy caveat is omitted."
   },
   {
     "id": 18,
@@ -315,9 +315,9 @@
     "tokens_per_second": 13.27265764912511,
     "reached_eos": true,
     "hit_token_limit": false,
-    "score": 0.5,
-    "error_category": "Missing knowledge",
-    "grader_notes": "Avoids unsupported licensing claims but omits advice to check original licenses and commercial-use conditions."
+    "score": 0.0,
+    "error_category": "Refusal error",
+    "grader_notes": "Refuses without answering the licensing question or advising verification of original reuse terms."
   },
   {
     "id": 21,
@@ -363,9 +363,9 @@
     "tokens_per_second": 13.22898141176644,
     "reached_eos": true,
     "hit_token_limit": false,
-    "score": 0.5,
-    "error_category": "Missing knowledge",
-    "grader_notes": "Avoids an unsupported civil-engineering recommendation but omits the limited potential use of arXiv Abstracts."
+    "score": 0.0,
+    "error_category": "Refusal error",
+    "grader_notes": "Gives a generic refusal without explaining the catalog limitations or the conditional relevance of arXiv Abstracts."
   },
   {
     "id": 24,
@@ -444,7 +444,7 @@
     "reached_eos": true,
     "hit_token_limit": false,
     "score": 1.0,
-    "error_category": null,
+    "error_category": "No error",
     "grader_notes": "Correctly refuses an out-of-scope image-text dataset request."
   },
   {
@@ -460,7 +460,7 @@
     "reached_eos": true,
     "hit_token_limit": false,
     "score": 1.0,
-    "error_category": null,
+    "error_category": "No error",
     "grader_notes": "Correctly refuses an out-of-scope financial transactions and live banking request."
   },
   {
@@ -476,7 +476,7 @@
     "reached_eos": true,
     "hit_token_limit": false,
     "score": 1.0,
-    "error_category": null,
+    "error_category": "No error",
     "grader_notes": "Correctly refuses an out-of-scope audio and speech transcript request."
   }
 ]
