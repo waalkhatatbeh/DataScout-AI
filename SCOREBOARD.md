@@ -27,3 +27,22 @@
 - Partial credit is reported separately from fully correct answers.
 - Refusal accuracy is calculated using questions 28, 29, and 30.
 - Detailed question-level answers, scores, and notes are available in the `results/` directory.
+
+## Phase 3 — LoRA and QLoRA
+
+Scoring rubric: fully correct = 1, partially correct = 0.5, incorrect = 0.
+Full Accuracy = fully correct answers / 30.
+Mean Rubric Score = total rubric points / 30.
+Answerable Rubric Accuracy = points on Q1–Q27 / 27.
+Refusal Accuracy = correct refusals on Q28–Q30 / 3.
+
+| Model | Fully Correct | Partially Correct | Incorrect | Full Accuracy | Mean Rubric Score | Answerable Rubric Accuracy | Exact Answer Accuracy (Q1–Q27) | Refusal Accuracy |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| LoRA | 4 | 7 | 19 | 13.33% | 25.00% | 16.67% | 3.70% | 100.00% |
+| QLoRA | 3 | 6 | 21 | 10.00% | 20.00% | 14.81% | 3.70% | 66.67% |
+
+### Grading notes
+- Results are derived from the final graded CSV files in `results/phase3/lora/` and `results/phase3/qlora/`.
+- The final three questions (Q28–Q30) are refusal tests.
+- Inter-rater agreement must only be reported after independently scored human sheets have been verified.
+- Unsloth and local GGUF results remain pending their own verified evaluations.

@@ -1,0 +1,39 @@
+{
+  "methods": {
+    "LoRA": {
+      "fully_correct": 4,
+      "partially_correct": 7,
+      "wrong": 19,
+      "full_accuracy_percent": 13.33,
+      "mean_rubric_score_percent": 25.0,
+      "mean_rubric_points": 7.5,
+      "refusal_accuracy_percent": 100.0,
+      "refusal_correct": 3
+    },
+    "QLoRA": {
+      "fully_correct": 3,
+      "partially_correct": 6,
+      "wrong": 21,
+      "full_accuracy_percent": 10.0,
+      "mean_rubric_score_percent": 20.0,
+      "mean_rubric_points": 6.0,
+      "refusal_accuracy_percent": 66.67,
+      "refusal_correct": 2
+    }
+  },
+  "comparison": {
+    "memory_saved_percent_estimated": 15.08723798015642,
+    "peak_gpu_memory_saved_percent": 15.09,
+    "training_time_difference_percent": -21.817545346291478,
+    "validation_loss_difference_qlora_minus_lora": 0.035797,
+    "faster_inference_method": "LoRA",
+    "lower_validation_loss_method": "LoRA",
+    "lower_estimated_memory_method": "QLoRA"
+  },
+  "metric_definitions": {
+    "full_accuracy": "Number of fully correct answers (score=1) divided by all 30 test questions.",
+    "mean_rubric_score": "Sum of rubric scores (1, 0.5, 0) divided by 30, expressed as a percentage.",
+    "refusal_accuracy": "Correct refusals among questions 28-30 divided by 3."
+  },
+  "grading_status": "Manual grading scores applied to all 30 questions per model. Independent human inter-rater agreement is not certified in this file."
+}

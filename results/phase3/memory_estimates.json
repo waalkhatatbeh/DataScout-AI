@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "estimated_lora_parameters": 17432576,
+  "estimated_trainable_percentage": 1.0150369943838773,
+  "lora_base_weights_gib": 3.166496753692627,
+  "qlora_idealized_weights_gib": 0.7916241884231567,
+  "adapter_memory_gib": 0.06494140625,
+  "gradient_memory_gib": 0.06494140625,
+  "optimizer_memory_gib": 0.1298828125,
+  "estimated_activations_gib": 1.53125,
+  "lora_estimated_memory_gib": 4.957512378692627,
+  "qlora_estimated_memory_gib": 2.5826398134231567,
+  "gpu_capacity_gib": 14.56219482421875,
+  "assumptions": "FP16 activations, FP32 adapters and gradients, standard AdamW, sequence length 512. Simplified estimates excluding CUDA buffers and quantization overhead."
+}
