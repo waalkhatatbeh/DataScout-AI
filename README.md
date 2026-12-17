@@ -167,6 +167,11 @@ across the Phase 3 training experiments.
 | `results/phase3/few_shot_examples.json` | Fixed prompting examples |
 | `results/phase3/zero_shot_results.csv` | Zero-shot predictions |
 | `results/phase3/few_shot_results.csv` | Few-shot predictions |
+| `src/local_model_utils.py` | Ollama local inference |
+| `src/local_score.py` | Local model evaluation |
+| `merge_and_convert.py` | Adapter merging and GGUF conversion |
+| `Modelfile` | Ollama model configuration |
+| `score.py` | Shared evaluation entry point |
 
 ### Reproducing the Baseline Experiment
 
@@ -196,5 +201,201 @@ Training settings must be validated before full training.
 
 
 
-Generated predictions are available in
-`results/phase3/`.
+## Phase 3 — Local Deployment
+
+### Selected Model
+
+The LoRA model was selected for local deployment based
+on the available Part A evaluation results.
+
+- Base model: Qwen/Qwen3-1.7B
+- Fine-tuning method: LoRA
+- Merge precision: FP16
+- Quantization format: Q4_K_M
+- Deployment tool: Ollama
+- Local model name: datascout-ai
+
+### Model Repositories
+
+- [LoRA Adapter](https://huggingface.co/NeuraLabTeam/datascout-lora)
+- [Quantized GGUF Model](https://huggingface.co/NeuraLabTeam/datascout-gguf)
+
+### 1. Merge the Adapter
+
+The LoRA adapter was merged into the FP16 base model
+using PEFT.
+
+Download the adapter into `~/datascout-adapters/lora`.
+
+```bash
+python merge_and_convert.py --stage merge \
+  --adapter ~/datascout-adapters/lora \
+  --output-dir ~/datascout-deployment
+```
+
+Three questions were tested before and after merging.
+Two answers matched exactly, while one differed in
+numerical details. Dataset selection and refusal
+behavior remained consistent across all three questions.
+
+### 2. GGUF Conversion and Quantization
+
+The merged model was converted to F16 GGUF and
+quantized to Q4_K_M using llama.cpp.
+
+```bash
+python merge_and_convert.py --stage convert \
+  --output-dir ~/datascout-deployment \
+  --llama-cpp ~/llama.cpp
+```
+
+| Format | File size |
+|---|---:|
+| F16 GGUF | 3.21 GiB |
+| Q4_K_M GGUF | 1.03 GiB |
+| Size reduction | 67.88% |
+
+The final GGUF file was successfully uploaded to
+the team's private Hugging Face organization.
+
+### 3. Local Deployment Environment
+
+| Specification | Value |
+|---|---|
+| Device | MacBook Air |
+| Processor | Apple M5 |
+| CPU cores | 10 |
+| Unified memory | 24 GB |
+| GPU | Apple M5, 10 cores |
+| Metal support | Metal 4 |
+| Runtime | Ollama |
+
+### 4. Running the Model Locally
+
+Download `model-Q4_K_M.gguf` from Hugging Face
+and place it next to the Modelfile.
+
+Start the Ollama server if it is not already running.
+
+```bash
+ollama create datascout-ai -f Modelfile
+ollama run datascout-ai --think=false --verbose
+```
+
+The tested Modelfile uses Qwen3 message formatting,
+an empty thinking block, temperature 0,
+and explicit stop tokens.
+
+Interactive commands:
+
+- `/clear`: Clear conversation history.
+- `/bye`: Exit the interactive session.
+
+Verbose mode displays generation speed, response
+duration, and generated token count.
+
+### 5. Local Evaluation
+
+From the project root, run:
+
+```bash
+python score.py --local --model datascout-ai
+```
+
+Use an empty evaluation output location for a fresh
+run to avoid overwriting existing results.
+
+Evaluation settings:
+
+- Test questions: 30
+- Temperature: 0
+- Decoding: Greedy
+- Random seed: 42
+- Maximum new tokens: 100
+- Thinking mode: Disabled
+
+### Local Inference Results
+
+| Metric | Result |
+|---|---:|
+| Test questions | 30 |
+| Generated answers | 30 |
+| Missing answers | 0 |
+| Average generation speed | 44.32 tokens/s |
+| Average latency | 1.2471 s |
+| Average generated tokens | 50.0 |
+| Total inference time | 37.41 s |
+
+Results file:
+
+`results/phase3/local_results.csv`
+
+### Local Grading Results
+
+| Metric | Result |
+|---|---:|
+| Fully Correct | 4 |
+| Partially Correct | 6 |
+| Incorrect | 20 |
+| Full Accuracy | 13.33% |
+| Mean Rubric Score | 23.33% |
+| Answerable Rubric Accuracy | 16.67% |
+| Exact Answer Accuracy (Q1–Q27) | 7.41% |
+| Refusal Accuracy | 66.67% |
+
+Scoring rubric: correct = 1, partially correct = 0.5,
+incorrect = 0.
+
+Q30 received partial credit but was not counted
+as a successful refusal due to an unsupported claim.
+
+[Detailed graded results](results/phase3/local_results.csv)
+
+### 6. FP16 vs. Q4_K_M Comparison
+
+The original LoRA FP16 answers were compared with
+the local Q4_K_M answers using the same 30 questions.
+
+All question IDs, question texts, and expected
+answers were verified before comparison.
+
+| Metric | Result |
+|---|---:|
+| Questions compared | 30 |
+| Identical answers | 3 (10%) |
+| Different answers | 27 (90%) |
+
+Identical answer IDs: 6, 7, 20.
+
+Different answer IDs: 1, 2, 3, 4, 5, 8, 9, 10,
+11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22,
+23, 24, 25, 26, 27, 28, 29, 30.
+
+[Detailed comparison results](results/phase3/fp16_vs_q4_comparison.csv)
+
+The comparison ignores whitespace differences.
+Textual differences do not necessarily indicate
+changes in answer correctness.
+
+Differences may arise from quantization, model
+merging, or the inference runtime.
+
+### Evaluation Status
+
+Local inference and textual comparison are complete.
+
+Local grading is complete, and accuracy and refusal
+accuracy are reported above.
+
+Grading was AI-assisted. Initial inter-grader agreement
+remains pending verification of the independent grading sheets.
+### Model Storage
+
+Model weights and GGUF files are hosted on
+Hugging Face rather than committed to GitHub.
+
+Authentication tokens must not be committed
+to the repository.
+
+Access to private Hugging Face repositories
+requires authorization.
