@@ -1,9 +1,14 @@
-
 # DatasetScout AI
 
 DatasetScout AI is a dataset recommendation and question-answering assistant designed to help users discover relevant datasets based on their requirements.
 
-## Project Overview
+[Scoreboard](SCOREBOARD.md) · [Training costs](results/phase3/cost_comparison.csv) · [Unsloth experiment](UNSLOTH_README.md)
+
+## Phase 1 — Dataset catalog and test questions
+
+The catalog covers nine English-language text datasets. The [30 test questions](tests/test_questions.csv) include dataset selection, task suitability and three out-of-scope requests. We reused the same test set in Phases 2 and 3.
+
+## Phase 2 — GPT-2 adaptation
 
 This project explores the adaptation of GPT-2 Small for dataset-related question answering through Continued Pretraining (CPT) and Supervised Fine-Tuning (SFT).
 
@@ -77,7 +82,7 @@ Detailed predictions, expected answers, scores, and evaluation notes for each mo
 
 ## Team
 
-DatasetScout AI – Phase 2
+NeuraLabTeam
 
 ## Model Checkpoints
 
@@ -121,9 +126,9 @@ using two prompting strategies:
 
 Generated predictions are available in `results/phase3/`.
 
-Manual grading and final evaluation metrics are pending.
+Both baseline files contain grades for all 30 questions. [Zero-shot](results/phase3/zero_shot_results.csv) earned 4/30 rubric points and [3-shot](results/phase3/few_shot_results.csv) earned 5.5/30. See the [scoreboard](SCOREBOARD.md) for full accuracy, refusal accuracy and the grading rules.
 
-### Experiment Environment
+### Baseline environment
 
 | Setting | Value |
 |---|---|
@@ -197,16 +202,51 @@ All Phase 3 training experiments should use:
 - Assistant-only loss.
 - Identical evaluation settings.
 
-Training settings must be validated before full training.
+### Task 2 — LoRA and QLoRA
+
+Run each command from the repository root in a fresh CUDA session with PyTorch, Transformers, PEFT, Accelerate, bitsandbytes, datasets, pandas, PyYAML, tqdm and Matplotlib. Use separate output directories to preserve the graded results.
+
+```bash
+python train_lora.py --repo . --method lora --output ../datascout_lora
+python train_lora.py --repo . --method qlora --output ../datascout_qlora
+```
+
+The runs use three epochs, a learning rate of 0.0002, an effective batch size of 16 (2 × 8) and a maximum sequence length of 512. The 16-bit LoRA and 4-bit QLoRA runs use the same split. We selected checkpoints by validation loss.
+
+[LoRA loss curve](results/phase3/lora/loss_curve.png) · [QLoRA loss curve](results/phase3/qlora/loss_curve.png)
+
+### Task 3 — QLoRA with Unsloth
+
+Use a separate CUDA environment and a new output directory. The script restores the adapter after the smoke test. See the [environment record](results/phase3/unsloth_environment.txt) and [training notes](UNSLOTH_README.md).
+
+```bash
+python -m pip install unsloth==2026.12.6 transformers==5.18.0
+python train_unsloth.py --repo . --output-dir ../unsloth_run
+```
+
+[Graded answers](results/phase3/unsloth_results.csv) · [Evaluation metrics](results/phase3/unsloth_evaluation_results.json) · [Loss curves](results/phase3/unsloth_loss_curves.png)
+
+### Training cost and answer quality
+
+| Method | Peak GPU (GiB) | Time (s) | Best validation loss | Full accuracy | Mean rubric score |
+|---|---:|---:|---:|---:|---:|
+| LoRA | 4.439 | 190.38 | 2.2167 | 13.33% | 25.00% |
+| QLoRA | 3.769 | 231.91 | 2.2525 | 10.00% | 20.00% |
+| QLoRA with Unsloth | 2.900 | 98.64 | 1.9989 | 13.33% | 20.00% |
+
+In these runs, Unsloth used 23.06% less peak GPU memory and took 57.47% less time than standard QLoRA. Both earned 6/30 rubric points. Unsloth gained half a point on Q1 and Q8 and lost half a point on Q4 and Q18.
+
+Both QLoRA runs recorded 51 steps. Standard QLoRA skipped three optimizer updates. Unsloth did not record a separate skipped-update count. The Unsloth memory estimate excludes activations, while the other estimates include them. Compare measured peak memory across runs.
+
+[Cost table (CSV)](results/phase3/cost_comparison.csv) · [Cost table (JSON)](results/phase3/cost_comparison.json) · [Score changes](results/phase3/unsloth_comparison.csv)
 
 
 
-## Phase 3 — Local Deployment
+## Phase 3 — Task 4: Local Deployment
 
 ### Selected Model
 
-The LoRA model was selected for local deployment based
-on the available Part A evaluation results.
+LoRA earned the highest mean rubric score among the three fine-tuned models (25%) and correctly refused all three out-of-scope requests. We selected it for local deployment.
 
 - Base model: Qwen/Qwen3-1.7B
 - Fine-tuning method: LoRA
