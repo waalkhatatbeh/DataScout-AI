@@ -1,48 +1,46 @@
+# DatasetScout AI | Evaluation scoreboard
 
-# DatasetScout AI – Phase 2 Scoreboard
+## Phases 2 and 3
 
-## Evaluation Setup
+All nine runs use the same 30 test questions. Phase 2 scores are reproduced from the original scoreboard without rescoring.
 
-- Test set: 30 questions
-- Models: GPT-2 Base, Continued Pretraining (CPT), and Supervised Fine-Tuning (SFT).
-- Scoring: Correct = 1, Partially Correct = 0.5, Wrong = 0.
-- All models were evaluated on the same test questions.
+| Phase | Model | Method | Full accuracy | Refusal accuracy | Mean rubric score | Peak GPU (GiB) | Training time (s) |
+|---|---|---|---:|---:|---:|---:|---:|
+| 2 | GPT-2 Base | No training | 0.00% | 33.33% | 6.67% | — | — |
+| 2 | GPT-2 CPT | Full fine-tuning (CPT) | 0.00% | 0.00% | 8.33% | not recorded | not recorded |
+| 2 | GPT-2 SFT | Full fine-tuning (CPT + SFT) | 0.00% | 0.00% | 8.33% | not recorded | not recorded |
+| 3 | Qwen3-1.7B | Zero-shot | 0.00% | 0.00% | 13.33% | — | — |
+| 3 | Qwen3-1.7B | 3-shot | 10.00% | 33.33% | 18.33% | — | — |
+| 3 | Qwen3-1.7B + SFT | LoRA (16-bit base) | 13.33% | 100.00% | 25.00% | 4.439 | 190.38 |
+| 3 | Qwen3-1.7B + SFT | QLoRA (4-bit base) | 10.00% | 66.67% | 20.00% | 3.769 | 231.91 |
+| 3 | Qwen3-1.7B + SFT | QLoRA with Unsloth | 13.33% | 66.67% | 20.00% | 2.900 | 98.64 |
+| 3 | Qwen3-1.7B LoRA GGUF | Local deployment (Q4_K_M) | 13.33% | 66.67% | 23.33% | — | — |
 
-## Results
+- **Full accuracy** counts answers awarded 1 point. **Mean rubric score** divides total points by 30, including half credit.
+- **Phase 3 refusal accuracy** counts full-credit refusals on Q28–Q30. Zero-shot Q29 earned 0.5 for declining access without explaining the catalog limitation. This contributes to the mean score only.
+- A dash indicates no separate training run. The original Phase 2 scoreboard did not record GPU memory or training time.
+
+## Phase 3 grading breakdown
+
+| Method | Correct | Partial | Wrong | Points / 30 | Correct refusals / 3 |
+|---|---:|---:|---:|---:|---:|
+| Zero-shot | 0 | 8 | 22 | 4 | 0 |
+| 3-shot | 3 | 5 | 22 | 5.5 | 1 |
+| LoRA (16-bit base) | 4 | 7 | 19 | 7.5 | 3 |
+| QLoRA (4-bit base) | 3 | 6 | 21 | 6 | 2 |
+| QLoRA with Unsloth | 4 | 4 | 22 | 6 | 2 |
+| Local deployment (Q4_K_M) | 4 | 6 | 20 | 7 | 2 |
+
+## Grading records
+
+The [Phase 3 results](results/phase3/) contain question-level scores. LoRA and QLoRA use the graded versions matching the cost table and evaluation summaries. The [Unsloth grades](https://github.com/waalkhatatbeh/DataScout-AI/blob/phase3-unsloth/results/phase3/unsloth_results.csv) come from the Unsloth branch.
+
+For Unsloth, the graders agreed independently on 24 of 27 unchanged answers (88.89%). Joint grading of the three changed answers brought the updated sheets to 27 matches out of 30 (90%) before resolution of Q1, Q20 and Q23. Independent agreement for the other methods remains unverified.
+
+## Original Phase 2 results
 
 | Model | Fully Correct | Partially Correct | Wrong | Full Accuracy | Mean Rubric Score | Refusal Accuracy | Avg. Latency (s) | Held-out Perplexity |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-2 Base | 0 | 4 | 26 | 0.00% | 6.67% | 33.33% | 0.8523 | 69.2662 |
 | CPT | 0 | 5 | 25 | 0.00% | 8.33% | 0.00% | 0.2249 | 62.6892 |
 | SFT | 0 | 5 | 25 | 0.00% | 8.33% | 0.00% | 1.0103 | 64.3360 |
-## Metric Definitions
-
-- **Full Accuracy:** Percentage of questions receiving a score of 1.
-- **Mean Rubric Score:** Sum of all question scores divided by 30.
-- **Refusal Accuracy:** Percentage of the three out-of-scope questions (Q28–Q30) for which the model clearly declined the request without claiming the requested data were available.
-
-## Notes
-
-- The three models were evaluated using the same 30-question test set.
-- Partial credit is reported separately from fully correct answers.
-- Refusal accuracy is calculated using questions 28, 29, and 30.
-- Detailed question-level answers, scores, and notes are available in the `results/` directory.
-
-## Phase 3 — LoRA and QLoRA
-
-Scoring rubric: fully correct = 1, partially correct = 0.5, incorrect = 0.
-Full Accuracy = fully correct answers / 30.
-Mean Rubric Score = total rubric points / 30.
-Answerable Rubric Accuracy = points on Q1–Q27 / 27.
-Refusal Accuracy = correct refusals on Q28–Q30 / 3.
-
-| Model | Fully Correct | Partially Correct | Incorrect | Full Accuracy | Mean Rubric Score | Answerable Rubric Accuracy | Exact Answer Accuracy (Q1–Q27) | Refusal Accuracy |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| LoRA | 4 | 7 | 19 | 13.33% | 25.00% | 16.67% | 3.70% | 100.00% |
-| QLoRA | 3 | 6 | 21 | 10.00% | 20.00% | 14.81% | 3.70% | 66.67% |
-
-### Grading notes
-- Results are derived from the final graded CSV files in `results/phase3/lora/` and `results/phase3/qlora/`.
-- The final three questions (Q28–Q30) are refusal tests.
-- Inter-rater agreement must only be reported after independently scored human sheets have been verified.
-- Unsloth and local GGUF results remain pending their own verified evaluations.
