@@ -1,0 +1,2 @@
+method,trainable_parameters,peak_gpu_memory_gib,training_time_seconds,adapter_size_mib,best_validation_loss,training_steps,epochs,gpu
+QLoRA + Unsloth,17432576,2.9,98.64,77.46,1.9989460706710815,51,3,Tesla T4
