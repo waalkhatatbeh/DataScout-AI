@@ -1,5 +1,14 @@
 FROM ./model-Q4_K_M.gguf
 
+TEMPLATE """{{ range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
 PARAMETER temperature 0
 PARAMETER stop "<|im_start|>"
 PARAMETER stop "<|im_end|>"

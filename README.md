@@ -203,63 +203,176 @@ Training settings must be validated before full training.
 
 ## Phase 3 — Local Deployment
 
-The best-performing model from the LoRA and QLoRA
-experiments will be selected for local deployment.
+### Selected Model
 
-### Deployment Configuration
+The LoRA model was selected for local deployment based
+on the available Part A evaluation results.
 
-All shared model and evaluation settings are defined
-in `config.yaml`.
+- Base model: Qwen/Qwen3-1.7B
+- Fine-tuning method: LoRA
+- Merge precision: FP16
+- Quantization format: Q4_K_M
+- Deployment tool: Ollama
+- Local model name: datascout-ai
 
-### 1. Merge the selected adapter
+### Model Repositories
+
+- [LoRA Adapter](https://huggingface.co/NeuraLabTeam/datascout-lora)
+- [Quantized GGUF Model](https://huggingface.co/NeuraLabTeam/datascout-gguf)
+
+### 1. Merge the Adapter
+
+The LoRA adapter was merged into the FP16 base model
+using PEFT.
+
+Download the adapter into `~/datascout-adapters/lora`.
 
 ```bash
 python merge_and_convert.py --stage merge \
-  --adapter <adapter_path> \
-  --output-dir deployment
+  --adapter ~/datascout-adapters/lora \
+  --output-dir ~/datascout-deployment
 ```
 
-The selected adapter is merged into the FP16 base model.
+Three questions were tested before and after merging.
+Two answers matched exactly, while one differed in
+numerical details. Dataset selection and refusal
+behavior remained consistent across all three questions.
 
-### 2. Verify the merged model
+### 2. GGUF Conversion and Quantization
 
-Compare the adapter-based model and the merged model
-on a few test questions before GGUF conversion.
-
-### 3. Convert to GGUF
+The merged model was converted to F16 GGUF and
+quantized to Q4_K_M using llama.cpp.
 
 ```bash
 python merge_and_convert.py --stage convert \
-  --output-dir deployment \
-  --llama-cpp <llama_cpp_path>
+  --output-dir ~/datascout-deployment \
+  --llama-cpp ~/llama.cpp
 ```
 
-The final quantization format is Q4_K_M.
+| Format | File size |
+|---|---:|
+| F16 GGUF | 3.21 GiB |
+| Q4_K_M GGUF | 1.03 GiB |
+| Size reduction | 67.88% |
 
-### 4. Run the model locally
+The final GGUF file was successfully uploaded to
+the team's private Hugging Face organization.
 
-Place the final GGUF file next to the Modelfile.
+### 3. Local Deployment Environment
+
+| Specification | Value |
+|---|---|
+| Device | MacBook Air |
+| Processor | Apple M5 |
+| CPU cores | 10 |
+| Unified memory | 24 GB |
+| GPU | Apple M5, 10 cores |
+| Metal support | Metal 4 |
+| Runtime | Ollama |
+
+### 4. Running the Model Locally
+
+Download `model-Q4_K_M.gguf` from Hugging Face
+and place it next to the Modelfile.
+
+Start the Ollama server if it is not already running.
 
 ```bash
 ollama create datascout-ai -f Modelfile
 ollama run datascout-ai --think=false --verbose
 ```
 
-### 5. Evaluate the local model
+The tested Modelfile uses Qwen3 message formatting,
+an empty thinking block, temperature 0,
+and explicit stop tokens.
+
+Interactive commands:
+
+- `/clear`: Clear conversation history.
+- `/bye`: Exit the interactive session.
+
+Verbose mode displays generation speed, response
+duration, and generated token count.
+
+### 5. Local Evaluation
+
+From the project root, run:
 
 ```bash
 python score.py --local --model datascout-ai
 ```
 
-The evaluation uses the same 30 test questions
-and shared generation settings.
+Use an empty evaluation output location for a fresh
+run to avoid overwriting existing results.
 
-Results are saved to:
+Evaluation settings:
+
+- Test questions: 30
+- Temperature: 0
+- Decoding: Greedy
+- Random seed: 42
+- Maximum new tokens: 100
+- Thinking mode: Disabled
+
+### Local Inference Results
+
+| Metric | Result |
+|---|---:|
+| Test questions | 30 |
+| Generated answers | 30 |
+| Missing answers | 0 |
+| Average generation speed | 44.32 tokens/s |
+| Average latency | 1.2471 s |
+| Average generated tokens | 50.0 |
+| Total inference time | 37.41 s |
+
+Results file:
 
 `results/phase3/local_results.csv`
 
+### 6. FP16 vs. Q4_K_M Comparison
+
+The original LoRA FP16 answers were compared with
+the local Q4_K_M answers using the same 30 questions.
+
+All question IDs, question texts, and expected
+answers were verified before comparison.
+
+| Metric | Result |
+|---|---:|
+| Questions compared | 30 |
+| Identical answers | 3 (10%) |
+| Different answers | 27 (90%) |
+
+Identical answer IDs: 6, 7, 20.
+
+Different answer IDs: 1, 2, 3, 4, 5, 8, 9, 10,
+11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22,
+23, 24, 25, 26, 27, 28, 29, 30.
+
+[Detailed comparison results](results/phase3/fp16_vs_q4_comparison.csv)
+
+The comparison ignores whitespace differences.
+Textual differences do not necessarily indicate
+changes in answer correctness.
+
+Differences may arise from quantization, model
+merging, or the inference runtime.
+
+### Evaluation Status
+
+Local inference and textual comparison are complete.
+
+Final manual grading, inter-grader agreement,
+accuracy, and refusal accuracy are pending.
+
 ### Model Storage
 
-Model weights and GGUF files must not be committed
-to GitHub. The final model will be uploaded to the
-team's private Hugging Face organization.
+Model weights and GGUF files are hosted on
+Hugging Face rather than committed to GitHub.
+
+Authentication tokens must not be committed
+to the repository.
+
+Access to private Hugging Face repositories
+requires authorization.
