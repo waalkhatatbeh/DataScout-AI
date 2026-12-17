@@ -67,13 +67,61 @@ and additional runtime overhead.
 
 ## Evaluation
 
-- Test Questions: 30
-- Decoding: Greedy
-- Maximum New Tokens: 100
-- Accuracy: Pending grading
-- Refusal Accuracy: Pending grading
+We used greedy decoding with a limit of 100 new tokens on the same 30
+held-out questions as in Phase 2. Two graders scored answers as correct
+(1), partially correct (0.5), or incorrect (0).
+
+| Final grade | Questions |
+|---|---:|
+| Correct | 4 |
+| Partially correct | 4 |
+| Incorrect | 22 |
+
+Full accuracy counts only answers that earned 1 point. The mean rubric
+score includes partial credit. Refusal accuracy measures correct refusals
+on Q28–Q30. The model correctly declined Q28 and Q29 but recommended
+an audio dataset outside the collection for Q30.
+
+### Grader agreement
+
+We retained independent grades for the 27 answers that matched the
+saved run. The graders agreed on 24 of those 27 answers (88.89%).
+For Q4, Q14 and Q27, the saved answers differed from the earlier run,
+so the graders assigned consensus scores of 0, 0.5 and 0 respectively.
+Including those three decisions, the updated sheets matched on 27/30
+questions (90%). The graders resolved the remaining differences by
+assigning 1 to Q1 and 0 to both Q20 and Q23.
 
 ## Comparison with Standard QLoRA
 
-Pending Task 2 results and verification of matching
-training settings and measurement conditions.
+Both runs used Qwen3-1.7B, 270 training examples, 30 validation examples,
+three epochs, an effective batch size of 16 and a learning rate of 2e-4.
+
+| Metric | Standard QLoRA | QLoRA with Unsloth |
+|---|---:|---:|
+| Trainable parameters | 17,432,576 | 17,432,576 |
+| Recorded training steps | 51 | 51 |
+| Training time (s) | 231.91 | 98.64 |
+| Peak allocated GPU memory (GiB) | 3.769 | 2.900 |
+| Adapter folder size (MiB) | 77.45 | 77.46 |
+| Best validation loss | 2.252475 | 1.998946 |
+| Full accuracy | 3/30 (10.00%) | 4/30 (13.33%) |
+| Mean rubric score | 6/30 (20.00%) | 6/30 (20.00%) |
+| Refusal accuracy | 2/3 (66.67%) | 2/3 (66.67%) |
+
+In these runs, Unsloth reduced training time by 133.27 seconds (57.47%)
+and peak allocated GPU memory by 0.869 GiB (23.06%). Both scripts
+measured wall-clock time with CUDA synchronization and reset peak
+memory statistics before training.
+
+**Training steps.** Standard QLoRA logged 48 successful optimizer updates
+and 3 skipped updates. Unsloth recorded 51 steps via
+`trainer.state.global_step` without a separate count of skipped updates.
+We therefore compare total run times. The logs cannot establish whether
+both runs completed the same number of successful optimizer updates.
+
+**Answer quality.** Unsloth earned half a point more on Q1 and Q8 and
+half a point less on Q4 and Q18. These changes cancelled out. The gain
+in full accuracy amounts to one additional fully correct answer on a
+30-question test, so the results provide limited evidence of a quality
+improvement despite the lower validation loss.
