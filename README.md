@@ -258,6 +258,7 @@ LoRA earned the highest mean rubric score among the three fine-tuned models (25%
 ### Model Repositories
 
 - [LoRA Adapter](https://huggingface.co/NeuraLabTeam/datascout-lora)
+- [QLoRA Adapter](https://huggingface.co/NeuraLabTeam/datascout-qlora)
 - [Quantized GGUF Model](https://huggingface.co/NeuraLabTeam/datascout-gguf)
 
 ### 1. Merge the Adapter
