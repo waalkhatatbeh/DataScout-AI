@@ -1,3 +1,4 @@
 Method,Trainable Parameters,Estimated Memory (GiB),Peak GPU Memory (GiB),Training Time (s),Adapter Folder Size (MiB),Best Validation Loss,Attempted Updates,Successful Updates,Skipped Updates,Test Questions,Average Latency (s),Tokens/sec,Accuracy,Refusal Accuracy,Fully Correct,Partially Correct,Wrong,Mean Rubric Score
 LoRA,17432576,4.9575,4.4386401176,190.375600315,77.4538526535,2.2166785944,51,48,3,30,3.5824660458,13.1463751599,13.33,100.0,4,7,19,25.0
 QLoRA,17432576,2.5826,3.76897192,231.910883242,77.4538526535,2.2524754626,51,48,3,30,4.7283987636,10.4392568037,10.0,66.67,3,6,21,20.0
+QLoRA + Unsloth,17432576,1.06,2.9,98.64,77.46,1.9989460706710815,51,,,30,0.9366447,,13.33,66.67,4,4,22,20.0

@@ -40,5 +40,26 @@
     "Partially Correct": 6,
     "Wrong": 21,
     "Mean Rubric Score": 20.0
+  },
+  {
+    "Method": "QLoRA + Unsloth",
+    "Trainable Parameters": 17432576,
+    "Estimated Memory (GiB)": 1.06,
+    "Peak GPU Memory (GiB)": 2.9,
+    "Training Time (s)": 98.64,
+    "Adapter Folder Size (MiB)": 77.46,
+    "Best Validation Loss": 1.9989460706710815,
+    "Attempted Updates": 51,
+    "Successful Updates": null,
+    "Skipped Updates": null,
+    "Test Questions": 30,
+    "Average Latency (s)": 0.9366447,
+    "Tokens/sec": null,
+    "Accuracy": 13.33,
+    "Refusal Accuracy": 66.67,
+    "Fully Correct": 4,
+    "Partially Correct": 4,
+    "Wrong": 22,
+    "Mean Rubric Score": 20.0
   }
 ]
