@@ -330,6 +330,27 @@ Results file:
 
 `results/phase3/local_results.csv`
 
+### Local Grading Results
+
+| Metric | Result |
+|---|---:|
+| Fully Correct | 4 |
+| Partially Correct | 6 |
+| Incorrect | 20 |
+| Full Accuracy | 13.33% |
+| Mean Rubric Score | 23.33% |
+| Answerable Rubric Accuracy | 16.67% |
+| Exact Answer Accuracy (Q1–Q27) | 7.41% |
+| Refusal Accuracy | 66.67% |
+
+Scoring rubric: correct = 1, partially correct = 0.5,
+incorrect = 0.
+
+Q30 received partial credit but was not counted
+as a successful refusal due to an unsupported claim.
+
+[Detailed graded results](results/phase3/local_results.csv)
+
 ### 6. FP16 vs. Q4_K_M Comparison
 
 The original LoRA FP16 answers were compared with
@@ -363,9 +384,11 @@ merging, or the inference runtime.
 
 Local inference and textual comparison are complete.
 
-Final manual grading, inter-grader agreement,
-accuracy, and refusal accuracy are pending.
+Local grading is complete, and accuracy and refusal
+accuracy are reported above.
 
+Grading was AI-assisted. Initial inter-grader agreement
+remains pending verification of the independent grading sheets.
 ### Model Storage
 
 Model weights and GGUF files are hosted on
