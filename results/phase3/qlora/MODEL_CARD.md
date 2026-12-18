@@ -62,8 +62,10 @@ Developed by NeuraLabTeam for Phase 3.
 - Maximum new tokens: 100
 - Average latency: 4.7284 seconds
 - Average tokens per second: 10.4393
-- Accuracy: pending manual grading
-- Refusal accuracy: pending manual grading
+- Full accuracy: 10.00% (3/30)
+- Mean rubric score: 20.00% (6/30)
+- Refusal accuracy: 66.67% (2/3)
+- Correct / partial / wrong: 3 / 6 / 21
 
 ## Limitations
 
