@@ -13,9 +13,20 @@ Answers were graded using the same rubric as Phase 2: 1 for correct, 0.5 for par
 | Overall baseline | Ghena and Waqar | 53/60 | 7 | 88.33% |
 | Local Q4_K_M | Ghena and Toqa | 28/30 | 2 | 93.33% |
 
-## Grading Records
+## Evidence and limitations
 
-- Baseline agreement was reconstructed from the recorded disagreements. Waqar's original grading sheet and the reconstructed grading records are retained in this directory.
-- Local agreement is based on the recorded disagreements for Q20 and Q30. The final agreed scores are 0 and 0.5, respectively.
-- Grading was AI-assisted. Agreement figures have not been independently reverified against both original grading sheets.
-- Final scores are saved in the corresponding model results CSV files.
+- **Baseline.** The reconstructed records show differences on Q1, Q5, Q8 and Q22 for zero-shot and Q1, Q15 and Q20 for 3-shot. Waqar's original sheet is available. Ghena's baseline scores were reconstructed from the recorded disagreements.
+- **Local Q4.** We matched question IDs, prompts, reference answers and model outputs across all 30 rows of `Q4_Grading_Toqa_revised.xlsx`, `Q4_Grading_Ghena_Completed.xlsx` and [local results](../local_results.csv), ignoring whitespace differences. The two saved sheets agree on 28 scores. This check measures agreement between saved versions. It cannot establish when revisions occurred. Grading was AI-assisted.
+
+| Question | Toqa | Ghena | Final |
+|---|---:|---:|---:|
+| Q20 | 0 | 0.5 | 0 |
+| Q30 | 1 | 0 | 0.5 |
+
+## Unsloth
+
+The graders agreed on 24 of 27 independently graded answers (88.89%). Q4, Q14 and Q27 had changed between runs and received joint scores. Including those three decisions gives 27/30 matching scores (90%) before the remaining differences on Q1, Q20 and Q23 were resolved.
+
+## Standard LoRA and QLoRA
+
+The archived grading summary reports **provisional** agreement of 22/30 (73.33%) for LoRA and 21/30 (70.00%) for QLoRA. The original independent score pairs were unavailable for verification. These figures are separate from the final model scores.
