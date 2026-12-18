@@ -7,7 +7,7 @@ from pathlib import Path
 from local_model_utils import generate_local_answer
 
 
-def run_local(model_name, config, output_root):
+def run_local(model_name, config, output_root, output_dir=None):
 
     output_root = Path(output_root)
 
@@ -20,15 +20,14 @@ def run_local(model_name, config, output_root):
     assert len(tests) == config["evaluation"]["number_of_questions"]
     assert len({row["id"] for row in tests}) == len(tests)
 
-    output_path = (
-        output_root
-        / config["phase3"]["results"]["phase3_output_dir"]
-        / "local_results.csv"
-    )
+    # Keep the test input rooted in the repository even for external runs.
+    if output_dir is None:
+        output_dir = output_root / config["phase3"]["results"]["phase3_output_dir"]
+    output_path = Path(output_dir).expanduser() / "local_results.csv"
 
     # Prevent overwriting previous results
     if output_path.exists():
-        raise FileExistsError(output_path)
+        raise FileExistsError(f"{output_path} already exists. Choose a fresh --output-dir.")
 
     output_path.parent.mkdir(
         parents=True, exist_ok=True
@@ -92,6 +91,10 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
+    parser.add_argument(
+        "--output-dir", type=Path,
+        help="Write local_results.csv here without replacing existing scores.",
+    )
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
@@ -99,4 +102,4 @@ if __name__ == "__main__":
     with open(root / "config.yaml", encoding="utf-8") as f:
         config = yaml.safe_load(f)
 
-    run_local(args.model, config, root)
+    run_local(args.model, config, root, args.output_dir)
