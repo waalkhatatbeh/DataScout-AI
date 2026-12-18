@@ -1,0 +1,14 @@
+# Reconstructed from the Phase 2 CPT README and data preparation notebook.
+# Input paths are relative to training/CPT, where train_cpt.py resides.
+model:
+  name: "openai-community/gpt2"
+  block_size: 512
+training:
+  epochs: 2
+  learning_rate: 0.00005
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  seed: 42
+data:
+  train_file: "../../data/cpt/cpt_train.csv"
+  validation_file: "../../data/cpt/cpt_val.csv"
