@@ -63,7 +63,8 @@ phase3:
 
   # Data Configuration
   data:
-    source_sft_file: "data/sft_pairs.jsonl"
+    # The prepared file also retains question and answer fields.
+    source_sft_file: "data/sft_pairs_messages.jsonl"
     messages_file: "data/sft_pairs_messages.jsonl"
     expected_pairs: 300
     split_ids_file: "results/phase3/split_ids.json"
@@ -108,7 +109,7 @@ phase3:
   unsloth:
     enabled: true
 
-    # Local Deployment
+  # Local Deployment
   deployment:
     merge_dtype: "float16"
     quantization_method: "Q4_K_M"
@@ -120,5 +121,5 @@ phase3:
     phase3_output_dir: "results/phase3/"
     zero_shot_file: "results/phase3/zero_shot_results.csv"
     few_shot_results_file: "results/phase3/few_shot_results.csv"
-    cost_table_file: "results/phase3/cost_table.csv"
+    cost_table_file: "results/phase3/cost_comparison.csv"
 

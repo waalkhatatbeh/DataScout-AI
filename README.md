@@ -4,6 +4,12 @@ DatasetScout AI is a dataset recommendation and question-answering assistant des
 
 [Scoreboard](SCOREBOARD.md) · [Training costs](results/phase3/cost_comparison.csv) · [Unsloth experiment](UNSLOTH_README.md)
 
+## Setup
+
+Run the commands from a writable checkout of the repository root. Use an isolated Python environment for each training stack. Install CUDA-compatible PyTorch, Transformers, Accelerate, PEFT, datasets, pandas, NumPy, PyYAML, scikit-learn, requests, tqdm and Matplotlib. QLoRA also needs bitsandbytes. The Unsloth environment is documented separately below. Private checkpoints require Hugging Face read access.
+
+Use fresh output directories. Generation scripts write ungraded predictions. Preserve the committed scores and grade new runs separately.
+
 ## Phase 1 — Dataset catalog and test questions
 
 The catalog covers nine English-language text datasets. The [30 test questions](tests/test_questions.csv) include dataset selection, task suitability and three out-of-scope requests. We reused the same test set in Phases 2 and 3.
@@ -94,8 +100,31 @@ The project uses three GPT-2 Small model versions:
 
 Model checkpoints are hosted on Hugging Face rather than committed to GitHub. Access to private repositories requires authorization.
 
-The training scripts and related documentation are available under `training/CPT/` and `training/SFT/`.
+### Reproduce Phase 2
 
+To evaluate the published checkpoints, run the following command in a fresh environment with access to the team models. The script loads GPT-2, CPT and SFT and writes three prediction files.
+
+```bash
+python score.py tests/test_questions.csv ../phase2_predictions
+```
+
+To retrain, use a separate working copy. The CPT script writes checkpoints and training history into its own directory.
+
+1. Run the preparation cells in `datascoutai-cpt version1.ipynb` through the train/validation CSV export. On Kaggle, enable internet for the data downloads and attach the catalog metadata text files under `/kaggle/input`. The notebook produces `cpt_train.csv` and `cpt_val.csv` under `/kaggle/working/datascout_cpt/`.
+2. Copy those two CSVs into `data/cpt/` in the working copy. Both need a `text` column. The original CSVs are external inputs. The [CPT configuration](training/CPT/config.yaml) was reconstructed from the training notes and notebook. Its data paths are relative to `training/CPT/`.
+3. Run CPT, then use the local best checkpoint for SFT. The following Bash commands override the original Kaggle paths. The prepared JSONL retains all 300 question and answer pairs used by the SFT reader.
+
+```bash
+python training/CPT/train_cpt.py
+export CPT_CHECKPOINT="$PWD/training/CPT/best_checkpoint"
+export SFT_DATA="$PWD/data/sft_pairs_messages.jsonl"
+export SFT_OUTPUT="$PWD/../datascout_sft_run"
+python training/SFT/train_sft.py
+export SFT_CHECKPOINT="$SFT_OUTPUT/sft_checkpoint"
+python score.py tests/test_questions.csv ../phase2_retrained_predictions
+```
+
+See the [CPT notes](training/CPT/README.md) and [SFT notes](training/SFT/README.md). The original training scripts and notebooks remain in place.
 
 ---
 
@@ -180,16 +209,15 @@ across the Phase 3 training experiments.
 
 ### Reproducing the Baseline Experiment
 
-1. Open `notebooks/phase3_baseline.ipynb` in Kaggle.
-2. Enable a Tesla T4 GPU and internet access.
-3. Attach the shared configuration, original SFT dataset,
-   and unchanged Phase 2 test dataset.
-4. Update the input paths if necessary.
-5. Execute the notebook from top to bottom in a fresh
-   session with an empty results directory.
+Run the baseline on a CUDA GPU with a new output directory.
 
-The experiment saves generated answers and inference
-latency without modifying the pretrained model weights.
+```bash
+python score.py --baseline --output-dir ../datascout_baseline
+```
+
+The command reads the checked-in message pairs and test questions. It recreates the split and three prompt examples under the output directory, then saves zero-shot and 3-shot predictions in its `results/phase3/` subdirectory.
+
+For the original Kaggle notebook, set `CONFIG_PATH`, `SFT_PATH` and `TEST_PATH` to the attached copies of `config.yaml`, `data/sft_pairs_messages.jsonl` and `tests/test_questions.csv`. Choose a fresh writable `OUTPUT_ROOT`. Use the script above to avoid account-specific notebook paths.
 
 ### Shared Training Requirements
 
@@ -214,6 +242,8 @@ python train_lora.py --repo . --method qlora --output ../datascout_qlora
 The runs use three epochs, a learning rate of 0.0002, an effective batch size of 16 (2 × 8) and a maximum sequence length of 512. The 16-bit LoRA and 4-bit QLoRA runs use the same split. We selected checkpoints by validation loss.
 
 [LoRA loss curve](results/phase3/lora/loss_curve.png) · [QLoRA loss curve](results/phase3/qlora/loss_curve.png)
+
+The training script generates `test_answers.csv` in the selected method directory. For the published grades use [LoRA](results/phase3/lora/test_answers%20.csv) and [QLoRA](results/phase3/qlora/test_answers%20.csv). Their filenames include a space before the extension. The numbered copies contain different scores and are excluded from the scoreboard.
 
 ### Task 3 — QLoRA with Unsloth
 
@@ -340,11 +370,10 @@ duration, and generated token count.
 From the project root, run:
 
 ```bash
-python score.py --local --model datascout-ai
+python score.py --local --model datascout-ai --output-dir ../datascout_local
 ```
 
-Use an empty evaluation output location for a fresh
-run to avoid overwriting existing results.
+The command reads the original test questions and writes predictions to `../datascout_local/local_results.csv`. Choose another directory for each run. The script refuses to overwrite an existing results file.
 
 Evaluation settings:
 
@@ -428,8 +457,10 @@ Local inference and textual comparison are complete.
 Local grading is complete, and accuracy and refusal
 accuracy are reported above.
 
-Grading was AI-assisted. Initial inter-grader agreement
-remains pending verification of the independent grading sheets.
+Grading was AI-assisted. The two saved grading sheets matched on 28 of 30 scores (93.33%). Both sheets cover the same questions and model answers as the final local results. The final scores for the two disagreements were 0 on Q20 and 0.5 on Q30.
+
+See the [agreement records](results/phase3/grading/GRADER_AGREEMENT.md) and [error analysis](results/phase3/ERROR_ANALYSIS.md).
+
 ### Model Storage
 
 Model weights and GGUF files are hosted on

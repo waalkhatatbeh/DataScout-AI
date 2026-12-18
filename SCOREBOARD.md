@@ -33,9 +33,11 @@ All nine runs use the same 30 test questions. Phase 2 scores are reproduced from
 
 ## Grading records
 
-The [Phase 3 results](results/phase3/) contain question-level scores. LoRA and QLoRA use the graded versions matching the cost table and evaluation summaries. The [Unsloth grades](https://github.com/waalkhatatbeh/DataScout-AI/blob/phase3-unsloth/results/phase3/unsloth_results.csv) come from the Unsloth branch.
+The [Phase 3 results](results/phase3/) contain question-level scores. LoRA and QLoRA use the graded versions matching the cost table and evaluation summaries. See the [Unsloth grades](results/phase3/unsloth_results.csv) and [error analysis](results/phase3/ERROR_ANALYSIS.md).
 
-For Unsloth, the graders agreed independently on 24 of 27 unchanged answers (88.89%). Joint grading of the three changed answers brought the updated sheets to 27 matches out of 30 (90%) before resolution of Q1, Q20 and Q23. Independent agreement for the other methods remains unverified.
+For Unsloth, the graders agreed independently on 24 of 27 unchanged answers (88.89%). Joint grading of the three changed answers brought the updated sheets to 27 matches out of 30 (90%) before resolution of Q1, Q20 and Q23. 
+
+The two saved local Q4 grading sheets agreed on 28/30 (93.33%). Reconstructed agreement was 26/30 (86.67%) for zero-shot and 27/30 (90.00%) for 3-shot. LoRA and QLoRA agreement figures remain provisional. See [grading records](results/phase3/grading/GRADER_AGREEMENT.md) for sources and limitations.
 
 ## Original Phase 2 results
 

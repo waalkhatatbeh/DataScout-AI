@@ -1,4 +1,4 @@
-"""Generate Phase 2 and local Phase 3 evaluation results."""
+"""Generate Phase 2, Phase 3 baseline or local evaluation results."""
 import argparse
 import csv
 import os
@@ -9,6 +9,33 @@ from pathlib import Path
 from time import perf_counter
 
 def main():
+
+    if sys.argv[1:2] == ["--baseline"]:
+        parser = argparse.ArgumentParser(prog="score.py --baseline")
+        parser.add_argument("--output-dir", type=Path, required=True,
+                            help="New directory for prepared data and predictions")
+        args = parser.parse_args(sys.argv[2:])
+        output = args.output_dir.expanduser().resolve()
+        if output.exists():
+            parser.error(f"Choose a new directory. {output} already exists.")
+        import yaml
+        root = Path(__file__).resolve().parent
+        sys.path.insert(0, str(root / "src"))
+        from data_utils import prepare_data
+        from model_utils import load_model
+        from phase3_score import run_baseline
+        config_path = root / "config.yaml"
+        config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+        output.mkdir(parents=True, exist_ok=False)
+        _, _, tests, examples = prepare_data(
+            config_path,
+            root / config["phase3"]["data"]["source_sft_file"],
+            root / config["evaluation"]["test_file"],
+            output,
+        )
+        model, tokenizer = load_model(config)
+        run_baseline(model, tokenizer, tests, examples, config, output)
+        return
 
     # Phase 3: Local deployment evaluation
     if sys.argv[1:2] == ["--local"]:
