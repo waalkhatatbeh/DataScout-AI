@@ -35,7 +35,7 @@ All nine runs use the same 30 test questions. Phase 2 scores are reproduced from
 
 The [Phase 3 results](results/phase3/) contain question-level scores. LoRA and QLoRA use the graded versions matching the cost table and evaluation summaries. See the [Unsloth grades](results/phase3/unsloth_results.csv) and [error analysis](results/phase3/ERROR_ANALYSIS.md).
 
-Toqa and Waqar’s updated Unsloth grading sheets match on **27/30 questions (90%)**, including three jointly graded answers (Q4, Q14 and Q27). The other 27 answers had 24 independent matches (88.89%). The sheets differed on Q1, Q20 and Q23.
+Toqa and Waqar’s updated Unsloth grading sheets matched on **27/30 questions (90.00%)**. This comparison includes jointly assigned scores. [Grading details](results/phase3/grading/GRADER_AGREEMENT.md)
 
 The two saved local Q4 grading sheets agreed on 28/30 (93.33%). Reconstructed agreement was 26/30 (86.67%) for zero-shot and 27/30 (90.00%) for 3-shot. LoRA and QLoRA agreement figures remain provisional. See [grading records](results/phase3/grading/GRADER_AGREEMENT.md) for sources and limitations.
 
