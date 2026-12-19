@@ -23,9 +23,9 @@ Answers were graded using the same rubric as Phase 2: 1 for correct, 0.5 for par
 | Q20 | 0 | 0.5 | 0 |
 | Q30 | 1 | 0 | 0.5 |
 
-## Unsloth
+## Unsloth — all 30 questions
 
-The graders agreed on 24 of 27 independently graded answers (88.89%). Q4, Q14 and Q27 had changed between runs and received joint scores. Including those three decisions gives 27/30 matching scores (90%) before the remaining differences on Q1, Q20 and Q23 were resolved.
+Toqa and Waqar’s updated Unsloth grading sheets match on **27/30 questions (90%)**, including three jointly graded answers (Q4, Q14 and Q27). The three joint grades were 0, 0.5 and 0 respectively. Independent agreement was 24/27 (88.89%). The updated sheets differ on Q1, Q20 and Q23. The final grades for these were 1, 0 and 0.
 
 ## Standard LoRA and QLoRA
 
