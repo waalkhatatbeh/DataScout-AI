@@ -84,9 +84,7 @@ an audio dataset outside the collection for Q30.
 
 ### Grader agreement
 
-Toqa and Waqar’s updated Unsloth grading sheets match on **27/30 questions (90%)**, including three jointly graded answers (Q4, Q14 and Q27).
-
-The two sheets cover the same 30 questions and model outputs. We compared scores numerically, so 0 and 0.0 count as equal. Q4, Q14 and Q27 changed between runs and received joint scores of 0, 0.5 and 0 respectively. On the 27 independently scored answers, 24 grades matched (88.89%). The final scores for the three differences were 1 on Q1 and 0 on Q20 and Q23.
+Toqa and Waqar’s updated Unsloth grading sheets matched on **27/30 questions (90.00%)**. This comparison includes jointly assigned scores. [Grading details](results/phase3/grading/GRADER_AGREEMENT.md)
 
 ## Comparison with Standard QLoRA
 
