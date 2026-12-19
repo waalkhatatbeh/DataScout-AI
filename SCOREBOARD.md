@@ -40,7 +40,8 @@ Refusal Accuracy = correct refusals on Q28–Q30 / 3.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | LoRA | 4 | 7 | 19 | 13.33% | 25.00% | 16.67% | 3.70% | 100.00% |
 | QLoRA | 3 | 6 | 21 | 10.00% | 20.00% | 14.81% | 3.70% | 66.67% |
-
+| Unsloth QLoRA | 4 | 4 | 22 | 13.33% | 20.00% | 66.67% | — |
+| Local GGUF Q4_K_M | 4 | 6 | 20 | 13.33% | 23.33% | 66.67% | 1.2471 |
 ### Grading notes
 - Results are derived from the final graded CSV files in `results/phase3/lora/` and `results/phase3/qlora/`.
 - The final three questions (Q28–Q30) are refusal tests.
