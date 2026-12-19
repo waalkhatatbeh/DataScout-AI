@@ -121,9 +121,10 @@ using two prompting strategies:
 
 Generated predictions are available in `results/phase3/`.
 
-Manual grading and final evaluation metrics are pending.
+Manual grading and final evaluation for the Baseline,
+LoRA, and QLoRA experiments have been completed.
+Final graded results are available in results/phase3/.
 
-### Experiment Environment
 
 | Setting | Value |
 |---|---|
